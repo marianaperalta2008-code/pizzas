@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzas Santa Fe La Paz</title>
+</head>
+<body>
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="UTF-8">
+    <title>Pizzas Santa Fe</title>
+    
+<!-- UBICACIÓN -->
+<section class="ubicacion">
+    <h2>📍 Nuestra ubicación</h2>
+    <p>Visítanos en:</p>
+    <p class="direccion">Av. San Martin, Santa Fe, 23085 La Paz, B.C.S., México</p>
+
+    <!-- MAPA EXACTO -->
+    <iframe 
+        src="https://www.google.com/maps?q=Av.+San+Martin,+Santa+Fe,+23085+La+Paz,+B.C.S.,+México&output=embed"
+        width="100%" 
+        height="300" 
+        style="border:0; border-radius:15px;"
+        allowfullscreen="" 
+        loading="lazy">
+    </iframe>
+
+    <!-- BOTÓN -->
+    <a href="https://www.google.com/maps?q=Av.+San+Martin,+Santa+Fe,+23085+La+Paz,+B.C.S.,+México" 
+       target="_blank" 
+       class="btn-mapa">
+        Cómo llegar 📍
+    </a>
+</section>
+    
+    <link rel="stylesheet" href="pizitas.css">
+    </head>
+    
+    <body>
+    
+    <!-- NAVBAR -->
+    <nav>
+        <h1>🍕 Pizzas Santa Fe</h1>
+        <button>Ordenar ahora</button>
+    </nav>
+    
+    <!-- HERO (IMAGEN GRANDE) -->
+    <section class="hero">
+        <h2>Las mejores pizzas 🍕</h2>
+        <p>Calientes y listas para ti</p>
+        <button onclick="scrollMenu()">Ver menú</button>
+    </section>
+    
+    <!-- PROMOS -->
+    <section class="promos">
+        <div class="promo">
+            <h3>🔥 Promo del día</h3>
+            <p>Pizza Pepperoni + refresco</p>
+            <span>$139</span>
+        </div>
+    
+        <div class="promo">
+            <h3>🍍 Hawaiana</h3>
+            <p>Jamón + piña + queso</p>
+            <span>$130</span>
+            <img src="./" alt="">
+        </div>
+    </section>
+    
+    <!-- MENÚ -->
+    <section class="menu" id="menu">
+    
+        <h2>Menú</h2>
+    
+        <div class="contenedor">
+    
+            <div class="card">
+                <img src="./poepepepep.jpg">
+                <h3>Pepperoni</h3>
+                <p>$120</p>
+                <button onclick="agregar('Pepperoni',120)">Agregar</button>
+            </div>
+    
+            <div class="card">
+                <img src="./hahahah.jpg">
+                <h3>Hawaiana</h3>
+                <p>$130</p>
+                <button onclick="agregar('Hawaiana',130)">Agregar</button>
+            </div>
+    
+            <div class="card">
+                <img src="./mexioioui.jpg">
+                <h3>Mexicana</h3>
+                <p>$140</p>
+                <button onclick="agregar('Mexicana',140)">Agregar</button>
+            </div>
+    
+        </div>
+    </section>
+    
+    <!-- CARRITO -->
+    <div class="carrito">
+        <h2>🛒 Pedido</h2>
+        <ul id="lista"></ul>
+        <h3>Total: $<span id="total">0</span></h3>
+        <button onclick="enviarWhats()">Enviar</button>
+        <!-- UBICACIÓN -->
+<section class="ubicacion">
+    <h2>📍 Nuestra ubicación</h2>
+    <p>Estamos listos para atenderte en:</p>
+    <p class="direccion">Pizzas Santa Fe, La Paz, Baja California Sur</p>
+
+    <!-- MAPA -->
+    <iframe 
+        src="https://www.google.com/maps?q=La+Paz+Baja+California+Sur&output=embed"
+        width="100%" 
+        height="300" 
+        style="border:0; border-radius:15px;"
+        allowfullscreen="" 
+        loading="lazy">
+    </iframe>
+
+    <!-- BOTÓN -->
+    <a href="https://Av. San Martin, Santa Fe, 23085 La Paz, B.C.S., México" target="_blank" class="btn-mapa">
+        Ver en Google Maps
+    </a>
+</section>
+    </div>
+    
+    <script>
+    let carrito = [];
+    let total = 0;
+    
+    function agregar(nombre, precio){
+        carrito.push({nombre, precio});
+        total += precio;
+        actualizar();
+    }
+    
+    function actualizar(){
+        let lista = document.getElementById("lista");
+        lista.innerHTML = "";
+    
+        carrito.forEach((item, index)=>{
+            lista.innerHTML += `
+            <li>
+            ${item.nombre} - $${item.precio}
+            <button onclick="eliminar(${index})">X</button>
+            </li>`;
+        });
+    
+        document.getElementById("total").textContent = total;
+    }
+    
+    function eliminar(i){
+        total -= carrito[i].precio;
+        carrito.splice(i,1);
+        actualizar();
+    }
+    
+    function enviarWhats(){
+        let msg = "Hola quiero pedir:%0A";
+        carrito.forEach(i=>{
+            msg += `- ${i.nombre} $${i.precio}%0A`;
+        });
+        msg += `Total: $${total}`;
+        window.open(`https://wa.me/526121663338?text=${msg}`);
+    }
+    
+    function scrollMenu(){
+        document.getElementById("menu").scrollIntoView({behavior:"smooth"});
+    }
+    </script>
+    
+    </body>
+    </html>    
+</body>
+</html>
